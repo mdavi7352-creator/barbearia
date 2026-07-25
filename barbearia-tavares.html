@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Tavares | Cortes, Barba e Acabamento de Precisão</title>
+<meta name="description" content="Barbearia Tavares — Rua Comandante Antenor Pereira, 172. Agende seu horário online com Alexandre, Zé Guilherme ou Matheus. Aberto todos os dias das 08h às 22h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#141110;
+  --bg-alt:#1b1714;
+  --teal:#3f6e73;
+  --teal-deep:#2a4c50;
+  --teal-soft:#4f838a;
+  --wood:#7c4a2d;
+  --wood-light:#a5713f;
+  --gold:#c9a227;
+  --gold-soft:#e3c463;
+  --cream:#f3ede1;
+  --muted:#c9c0ae;
+  --line:rgba(243,237,225,0.1);
+  --radius:18px;
+  --shadow:0 20px 50px rgba(0,0,0,0.45);
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Poppins',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.02em;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+::selection{background:var(--gold);color:#161311;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--wood);border-radius:10px;}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+  outline:2px solid var(--gold-soft);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* ---------- eyebrow / section labels ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Montserrat',sans-serif;
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-soft);margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold-soft);display:inline-block;}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  color:var(--cream);
+  margin-bottom:16px;
+}
+.section-sub{
+  color:var(--muted);
+  max-width:560px;
+  font-weight:300;
+  margin-bottom:48px;
+}
+.section-head{margin-bottom:8px;}
+.section-head.center{text-align:center;margin-left:auto;margin-right:auto;}
+.section-head.center .section-sub{margin-left:auto;margin-right:auto;}
+.section{padding:110px 0;position:relative;}
+.section.alt{background:var(--bg-alt);}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- barber pole divider (signature element) ---------- */
+.pole-divider{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:0 auto 8px;
+}
+.pole-divider .stripe{
+  width:64px;height:10px;border-radius:6px;overflow:hidden;
+  background:repeating-linear-gradient(45deg,#c1272d 0 10px,#f3ede1 10px 20px,#2456a8 20px 30px);
+  opacity:.85;
+}
+.pole-divider .diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:18px 0;
+  background:linear-gradient(180deg,rgba(20,17,16,.92),rgba(20,17,16,0));
+  transition:background .4s ease,padding .4s ease,box-shadow .4s ease;
+}
+header.scrolled{
+  background:rgba(17,15,13,.88);
+  backdrop-filter:blur(14px);
+  padding:12px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Montserrat',sans-serif;font-weight:800;
+  font-size:1.15rem;letter-spacing:.05em;color:var(--cream);
+}
+.logo i{color:var(--gold);}
+.logo span{color:var(--gold-soft);font-weight:600;}
+nav ul{list-style:none;display:flex;gap:34px;}
+nav a{
+  font-family:'Montserrat',sans-serif;font-size:.82rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);position:relative;padding-bottom:4px;
+  transition:color .3s;
+}
+nav a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+  transition:width .35s var(--ease);
+}
+nav a:hover{color:var(--cream);}
+nav a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:18px;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;
+  letter-spacing:.05em;text-transform:uppercase;
+  padding:14px 28px;border-radius:100px;border:none;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.btn-primary{background:linear-gradient(120deg,var(--gold-soft),var(--gold));color:#1a1512;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(201,162,39,.35);}
+.btn-primary::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-120%);transition:transform .6s ease;
+}
+.btn-primary:hover::before{transform:translateX(120%);}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid var(--line);}
+.btn-outline:hover{border-color:var(--gold-soft);color:var(--gold-soft);transform:translateY(-2px);}
+.btn-block{width:100%;justify-content:center;}
+.hamburger{display:none;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer;}
+
+/* mobile nav */
+.mobile-panel{
+  position:fixed;inset:0;z-index:950;background:#100d0b;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  transform:translateY(-100%);transition:transform .5s var(--ease);
+}
+.mobile-panel.open{transform:translateY(0);}
+.mobile-panel a{font-family:'Montserrat',sans-serif;font-size:1.3rem;letter-spacing:.05em;text-transform:uppercase;}
+.mobile-close{position:absolute;top:24px;right:24px;font-size:1.6rem;background:none;border:none;color:var(--cream);cursor:pointer;}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;
+  padding-top:110px;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(63,110,115,.55), transparent 55%),
+    radial-gradient(ellipse at 80% 75%, rgba(124,74,45,.35), transparent 50%),
+    linear-gradient(180deg,#151210,#0f0d0b 70%);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold-soft);margin-bottom:22px;
+  display:flex;align-items:center;gap:12px;
+  animation:fadeUp 1s var(--ease) both;
+}
+.hero-eyebrow::before{content:"";width:40px;height:1px;background:var(--gold-soft);}
+.hero h1{
+  font-size:clamp(2.6rem,6.4vw,4.6rem);
+  line-height:1.03;
+  color:var(--cream);
+  margin-bottom:22px;
+  animation:fadeUp 1s .15s var(--ease) both;
+}
+.hero h1 em{
+  font-style:normal;
+  color:transparent;
+  background:linear-gradient(120deg,var(--gold-soft),var(--wood-light));
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero p.lead{
+  font-size:1.08rem;color:var(--muted);max-width:480px;margin-bottom:36px;
+  animation:fadeUp 1s .3s var(--ease) both;
+}
+.hero-info{display:flex;flex-direction:column;gap:14px;margin-bottom:40px;animation:fadeUp 1s .45s var(--ease) both;}
+.hero-info div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.95rem;}
+.hero-info i{color:var(--gold);width:20px;text-align:center;}
+.hero-cta{display:flex;gap:18px;flex-wrap:wrap;animation:fadeUp 1s .6s var(--ease) both;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+/* hero visual: animated barber pole illustration */
+.hero-visual{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  animation:fadeUp 1.2s .3s var(--ease) both;
+}
+.pole-frame{
+  width:min(280px,80%);aspect-ratio:1/1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(201,162,39,.18), transparent 60%), rgba(255,255,255,.02);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow), inset 0 0 60px rgba(0,0,0,.5);
+  position:relative;
+}
+.pole-frame::before{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  border:1px solid rgba(201,162,39,.25);
+}
+.pole{
+  width:52px;height:210px;border-radius:26px;overflow:hidden;
+  background:repeating-linear-gradient(45deg,#c1272d 0 16px,#f3ede1 16px 32px,#2456a8 32px 48px);
+  background-size:150% 150%;
+  animation:poleSpin 3.5s linear infinite;
+  box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 0 4px #1a1512;
+}
+@keyframes poleSpin{from{background-position:0 0;}to{background-position:0 -96px;}}
+.pole-cap{position:absolute;width:60px;height:20px;border-radius:10px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));}
+.pole-cap.top{transform:translateY(-118px);}
+.pole-cap.bottom{transform:translateY(118px);}
+.orbit-badge{
+  position:absolute;bottom:-14px;right:-14px;
+  background:var(--bg-alt);border:1px solid var(--line);
+  padding:14px 18px;border-radius:16px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:10px;
+}
+.orbit-badge strong{font-family:'Montserrat',sans-serif;color:var(--gold-soft);font-size:1.1rem;}
+.orbit-badge span{font-size:.72rem;color:var(--muted);display:block;}
+
+.scroll-cue{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+/* ================= SERVICES ================= */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;
+}
+.service-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:36px 28px;
+  position:relative;overflow:hidden;
+  transition:transform .45s var(--ease),border-color .45s var(--ease);
+}
+.service-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 0%, rgba(201,162,39,.16), transparent 60%);
+  opacity:0;transition:opacity .45s ease;
+}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(201,162,39,.4);}
+.service-card:hover::before{opacity:1;}
+.service-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(160deg,var(--teal),var(--teal-deep));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;color:var(--gold-soft);margin-bottom:22px;
+  box-shadow:0 10px 24px rgba(63,110,115,.4);
+}
+.service-card h3{font-size:1.15rem;color:var(--cream);margin-bottom:10px;}
+.service-card p{color:var(--muted);font-size:.92rem;margin-bottom:18px;}
+.service-price{
+  font-family:'Montserrat',sans-serif;color:var(--gold-soft);font-weight:700;font-size:1.05rem;
+  display:flex;align-items:baseline;justify-content:space-between;
+  border-top:1px dashed var(--line);padding-top:16px;
+}
+.service-price small{font-family:'Poppins',sans-serif;font-weight:300;color:var(--muted);font-size:.75rem;}
+
+/* ================= BARBERS ================= */
+.barbers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;}
+.barber-card{
+  background:rgba(255,255,255,.035);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:34px 28px;text-align:center;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+}
+.barber-card:hover{transform:translateY(-10px);box-shadow:var(--shadow);}
+.barber-avatar{
+  width:104px;height:104px;border-radius:50%;margin:0 auto 20px;
+  background:conic-gradient(from 180deg, var(--gold), var(--wood-light), var(--teal), var(--gold));
+  padding:3px;
+}
+.barber-avatar div{
+  width:100%;height:100%;border-radius:50%;
+  background:linear-gradient(160deg,#231d18,#141110);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.1rem;color:var(--gold-soft);
+}
+.barber-card h3{font-size:1.25rem;color:var(--cream);margin-bottom:6px;}
+.barber-role{color:var(--muted);font-size:.9rem;margin-bottom:14px;min-height:44px;}
+.barber-meta{display:flex;justify-content:center;gap:18px;margin-bottom:22px;font-size:.82rem;color:var(--muted);}
+.barber-meta span{display:flex;align-items:center;gap:6px;}
+.stars{color:var(--gold);}
+
+/* ================= BOOKING MODAL ================= */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,8,7,.78);backdrop-filter:blur(6px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto;}
+.modal{
+  width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+  background:linear-gradient(170deg,#1c1815,#141110);
+  border:1px solid var(--line);border-radius:22px;
+  padding:34px 30px;position:relative;
+  transform:translateY(30px) scale(.97);transition:transform .4s var(--ease);
+  box-shadow:0 40px 90px rgba(0,0,0,.6);
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-close{
+  position:absolute;top:18px;right:18px;background:rgba(255,255,255,.06);
+  border:none;color:var(--cream);width:34px;height:34px;border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s;
+}
+.modal-close:hover{background:rgba(255,255,255,.14);}
+.modal-header{margin-bottom:24px;padding-right:30px;}
+.modal-header .eyebrow{margin-bottom:8px;}
+.modal-header h3{font-size:1.4rem;color:var(--cream);}
+.modal-header p{color:var(--muted);font-size:.9rem;margin-top:6px;}
+
+.step{display:none;}
+.step.active{display:block;animation:fadeUp .5s var(--ease) both;}
+
+.field{margin-bottom:20px;}
+.field label{
+  display:block;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold-soft);margin-bottom:8px;
+}
+.field input, .field select{
+  width:100%;padding:13px 16px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  color:var(--cream);font-family:'Poppins',sans-serif;font-size:.95rem;
+  color-scheme:dark;
+}
+.field input:focus,.field select:focus{border-color:var(--gold-soft);outline:none;}
+
+.slots-wrap{margin-bottom:8px;}
+.slots-legend{display:flex;gap:18px;margin-bottom:14px;font-size:.78rem;color:var(--muted);}
+.slots-legend span{display:inline-flex;align-items:center;gap:6px;}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.dot.free{background:#3fae66;}
+.dot.busy{background:#c1443f;}
+.slots-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;
+  max-height:280px;overflow-y:auto;padding-right:4px;
+}
+.slot-btn{
+  padding:10px 6px;border-radius:10px;border:1px solid transparent;
+  font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.02em;
+  cursor:pointer;transition:transform .25s var(--ease),filter .25s ease;
+  text-align:center;
+}
+.slot-btn.free{background:rgba(63,174,102,.16);color:#7fe0a0;border-color:rgba(63,174,102,.4);}
+.slot-btn.free:hover{transform:translateY(-3px);filter:brightness(1.15);}
+.slot-btn.busy{background:rgba(193,68,63,.12);color:#e08f8b;border-color:rgba(193,68,63,.3);cursor:not-allowed;opacity:.65;}
+.slot-btn.selected{background:linear-gradient(120deg,var(--gold-soft),var(--gold));color:#1a1512;border-color:transparent;}
+
+.summary-box{
+  background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.25);
+  border-radius:14px;padding:16px 18px;margin-bottom:22px;font-size:.88rem;color:var(--muted);
+}
+.summary-box b{color:var(--gold-soft);}
+.step-actions{display:flex;gap:12px;margin-top:8px;}
+.step-actions .btn-outline{flex:1;}
+.step-actions .btn-primary{flex:2;}
+
+.success-box{text-align:center;padding:20px 0 6px;}
+.success-icon{
+  width:70px;height:70px;border-radius:50%;margin:0 auto 20px;
+  background:linear-gradient(160deg,var(--gold-soft),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#1a1512;
+}
+.warn-msg{
+  display:none;background:rgba(193,68,63,.14);border:1px solid rgba(193,68,63,.4);
+  color:#f0b1ae;padding:10px 14px;border-radius:10px;font-size:.85rem;margin-bottom:16px;
+}
+.warn-msg.show{display:block;}
+
+/* ================= REVIEWS ================= */
+.rating-hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:56px;}
+.rating-big{font-family:'Montserrat',sans-serif;font-size:3.2rem;font-weight:800;color:var(--gold-soft);}
+.rating-stats{display:flex;gap:34px;flex-wrap:wrap;}
+.rating-stats div{text-align:left;}
+.rating-stats strong{display:block;font-family:'Montserrat',sans-serif;font-size:1.5rem;color:var(--cream);}
+.rating-stats span{font-size:.8rem;color:var(--muted);}
+
+.review-track-wrap{overflow:hidden;position:relative;}
+.review-track{display:flex;gap:24px;transition:transform .6s var(--ease);}
+.review-card{
+  min-width:320px;flex:0 0 320px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 26px;
+}
+.review-card .stars{margin-bottom:14px;font-size:.9rem;}
+.review-card p{color:var(--muted);font-size:.92rem;margin-bottom:18px;min-height:70px;}
+.review-name{display:flex;align-items:center;gap:12px;}
+.review-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(160deg,var(--teal),var(--teal-deep));
+  display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:700;color:var(--gold-soft);
+}
+.review-name b{font-size:.9rem;color:var(--cream);display:block;}
+.review-name small{color:var(--muted);font-size:.75rem;}
+.review-dots{display:flex;justify-content:center;gap:8px;margin-top:30px;}
+.review-dots button{width:8px;height:8px;border-radius:50%;background:var(--line);border:none;cursor:pointer;transition:background .3s,width .3s;}
+.review-dots button.active{background:var(--gold-soft);width:22px;border-radius:6px;}
+
+/* ================= GALLERY ================= */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;
+}
+.gallery-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.gallery-grid .g-item:nth-child(4){grid-column:span 2;}
+.gallery-grid .g-item:nth-child(6){grid-row:span 2;}
+.g-item{
+  position:relative;border-radius:14px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(150deg,var(--teal-deep),#1a1512);
+}
+.g-item i{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;color:rgba(243,237,225,.35);
+}
+.g-item::after{
+  content:"";position:absolute;inset:0;background:rgba(10,8,7,0);transition:background .4s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.g-item:hover::after{background:rgba(10,8,7,.35);}
+.g-item .zoom{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--gold-soft);opacity:0;transition:opacity .4s ease;font-size:1.3rem;z-index:2;
+}
+.g-item:hover .zoom{opacity:1;}
+
+.lightbox{
+  position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:1100;
+  display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease;
+}
+.lightbox.open{opacity:1;pointer-events:auto;}
+.lightbox-inner{
+  width:min(560px,86vw);aspect-ratio:4/3;border-radius:18px;
+  background:linear-gradient(150deg,var(--teal-deep),#1a1512);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  color:var(--gold-soft);border:1px solid var(--line);
+}
+.lightbox-inner i{font-size:2.4rem;}
+.lightbox-close{position:absolute;top:26px;right:32px;color:var(--cream);font-size:1.6rem;background:none;border:none;cursor:pointer;}
+
+/* ================= DIFERENCIAIS ================= */
+.perks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+.perk{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:20px;
+  transition:border-color .35s ease,transform .35s var(--ease);
+}
+.perk:hover{border-color:rgba(201,162,39,.35);transform:translateY(-4px);}
+.perk i{color:var(--gold);font-size:1.15rem;margin-top:2px;}
+.perk span{font-size:.92rem;color:var(--muted);}
+
+/* ================= CONTACT ================= */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+.contact-list{display:flex;flex-direction:column;gap:22px;margin-top:8px;}
+.contact-item{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);
+  transition:transform .35s var(--ease),border-color .35s ease;
+}
+.contact-item:hover{transform:translateX(6px);border-color:rgba(201,162,39,.3);}
+.contact-item i{
+  width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,var(--teal),var(--teal-deep));
+  display:flex;align-items:center;justify-content:center;color:var(--gold-soft);flex-shrink:0;
+}
+.contact-item b{display:block;color:var(--cream);margin-bottom:2px;font-family:'Montserrat',sans-serif;font-size:.95rem;}
+.contact-item span, .contact-item a{color:var(--muted);font-size:.9rem;}
+.contact-item a:hover{color:var(--gold-soft);}
+.map-box{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);height:100%;min-height:340px;
+}
+.map-box iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.3) contrast(1.05);}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#0f0c0a;border-top:1px solid var(--line);padding:64px 0 28px;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-logo{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.25rem;margin-bottom:14px;color:var(--cream);}
+.footer-logo span{color:var(--gold-soft);}
+footer p{color:var(--muted);font-size:.88rem;}
+.footer-col h4{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px;}
+.footer-col a{display:block;color:var(--muted);font-size:.88rem;margin-bottom:10px;transition:color .3s;}
+.footer-col a:hover{color:var(--gold-soft);}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:24px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  color:var(--muted);font-size:.8rem;
+}
+.footer-socials{display:flex;gap:14px;}
+.footer-socials a{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;transition:all .3s;
+}
+.footer-socials a:hover{border-color:var(--gold-soft);color:var(--gold-soft);transform:translateY(-3px);}
+
+/* ================= FLOATING WHATSAPP ================= */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:800;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(160deg,#3fae66,#2c8a4d);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;
+  box-shadow:0 14px 34px rgba(47,138,77,.5);
+  animation:pulse 2.6s ease-in-out infinite;
+}
+.wa-float:hover{transform:scale(1.08);}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(47,138,77,.5);}50%{box-shadow:0 14px 44px rgba(47,138,77,.8);}}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:980px){
+  nav, .nav-cta .btn-outline{display:none;}
+  .hamburger{display:block;}
+  .hero-grid{grid-template-columns:1fr;text-align:left;}
+  .hero-visual{order:-1;margin-bottom:20px;}
+  .contact-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid .g-item:nth-child(1){grid-column:span 2;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  .section{padding:80px 0;}
+  .rating-hero{gap:24px;}
+  .slots-grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));}
+  .step-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#inicio" class="logo"><i class="fa-solid fa-scissors"></i>BARBEARIA <span>TAVARES</span></a>
+    <nav>
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#barbeiros">Barbeiros</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contato" class="btn btn-outline">Localização</a>
+      <button class="btn btn-primary" onclick="openBooking()"><i class="fa-solid fa-calendar-check"></i>Agendar Agora</button>
+      <button class="hamburger" onclick="toggleMobile(true)"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <button class="mobile-close" onclick="toggleMobile(false)"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#servicos" onclick="toggleMobile(false)">Serviços</a>
+  <a href="#barbeiros" onclick="toggleMobile(false)">Barbeiros</a>
+  <a href="#avaliacoes" onclick="toggleMobile(false)">Avaliações</a>
+  <a href="#galeria" onclick="toggleMobile(false)">Galeria</a>
+  <a href="#contato" onclick="toggleMobile(false)">Contato</a>
+  <button class="btn btn-primary" onclick="toggleMobile(false);openBooking();"><i class="fa-solid fa-calendar-check"></i>Agendar Agora</button>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">Barbearia · Barber Shop</div>
+      <h1>Seu estilo <em>começa</em> aqui.</h1>
+      <p class="lead">Cortes, barba e acabamento com qualidade e precisão. Ambiente climatizado, equipe especializada e agendamento 100% online.</p>
+      <div class="hero-info">
+        <div><i class="fa-solid fa-location-dot"></i> Rua Comandante Antenor Pereira, 172</div>
+        <div><i class="fa-solid fa-clock"></i> Todos os dias, das 08:00 às 22:00</div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="openBooking()"><i class="fa-solid fa-calendar-check"></i>Agendar Agora</button>
+        <a href="#servicos" class="btn btn-outline"><i class="fa-solid fa-arrow-down"></i>Ver Serviços</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pole-frame">
+        <div class="pole-cap top"></div>
+        <div class="pole"></div>
+        <div class="pole-cap bottom"></div>
+        <div class="orbit-badge">
+          <i class="fa-solid fa-star" style="color:var(--gold-soft)"></i>
+          <div><strong>4,9/5</strong><span>+300 clientes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Role a página</span><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">O que oferecemos</div>
+      <h2 class="section-title">Nossos Serviços</h2>
+      <p class="section-sub">Técnica apurada e produtos premium em cada atendimento — do corte clássico ao acabamento moderno.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
+        <h3>Corte de Cabelo</h3>
+        <p>Cortes clássicos e modernos, personalizados ao seu estilo e formato de rosto.</p>
+        <div class="service-price">R$ 45<small>a partir de</small></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-razor"></i></div>
+        <h3>Barba</h3>
+        <p>Modelagem, hidratação e acabamento na navalha para uma barba impecável.</p>
+        <div class="service-price">R$ 35<small>a partir de</small></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-mustache"></i></div>
+        <h3>Bigode</h3>
+        <p>Design e aparo de precisão para valorizar sua expressão.</p>
+        <div class="service-price">R$ 15<small>a partir de</small></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>Corte + Barba</h3>
+        <p>O combo completo para um visual renovado da cabeça ao queixo.</p>
+        <div class="service-price">R$ 70<small>a partir de</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BARBEIROS ================= -->
+<section class="section alt" id="barbeiros">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Nossa equipe</div>
+      <h2 class="section-title">Escolha seu Barbeiro</h2>
+      <p class="section-sub">Profissionais especializados prontos para cuidar do seu estilo.</p>
+    </div>
+    <div class="barbers-grid" id="barbersGrid"></div>
+  </div>
+</section>
+
+<!-- ================= AVALIAÇÕES ================= -->
+<section class="section" id="avaliacoes">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Depoimentos</div>
+      <h2 class="section-title">O que dizem nossos clientes</h2>
+    </div>
+    <div class="rating-hero reveal">
+      <div class="rating-big">4,9<span style="font-size:1.3rem;color:var(--muted);">/5</span></div>
+      <div class="rating-stats">
+        <div><strong>+300</strong><span>clientes atendidos</span></div>
+        <div><strong>98%</strong><span>de satisfação</span></div>
+        <div><strong><i class="fa-solid fa-star stars"></i><i class="fa-solid fa-star stars"></i><i class="fa-solid fa-star stars"></i><i class="fa-solid fa-star stars"></i><i class="fa-solid fa-star stars"></i></strong><span>avaliação média</span></div>
+      </div>
+    </div>
+    <div class="review-track-wrap reveal">
+      <div class="review-track" id="reviewTrack"></div>
+    </div>
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section class="section alt" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Ambiente</div>
+      <h2 class="section-title">Galeria</h2>
+      <p class="section-sub">Um espaço pensado nos mínimos detalhes para o seu conforto.</p>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ================= DIFERENCIAIS ================= -->
+<section class="section" id="diferenciais">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Por que nos escolher</div>
+      <h2 class="section-title">Diferenciais</h2>
+    </div>
+    <div class="perks-grid reveal" id="perksGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="section alt" id="contato">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Fale conosco</div>
+      <h2 class="section-title">Contato</h2>
+      <p class="section-sub">Estamos à disposição todos os dias, das 08:00 às 22:00.</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><b>Endereço</b><span>Rua Comandante Antenor Pereira, 172</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div><b>WhatsApp</b><a href="https://wa.me/5518996325235" target="_blank" rel="noopener">(18) 99632-5235</a></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <div><b>Instagram</b><a href="https://instagram.com/barbearia_tavares.ofc" target="_blank" rel="noopener">@barbearia_tavares.ofc</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-box reveal">
+      <iframe src="https://maps.google.com/maps?q=Rua%20Comandante%20Antenor%20Pereira%2C%20172&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">BARBEARIA <span>TAVARES</span></div>
+        <p>Rua Comandante Antenor Pereira, 172<br>Funcionamento: todos os dias, 08:00 às 22:00.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#barbeiros">Barbeiros</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5518996325235" target="_blank" rel="noopener">(18) 99632-5235</a>
+        <a href="https://instagram.com/barbearia_tavares.ofc" target="_blank" rel="noopener">@barbearia_tavares.ofc</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Barbearia Tavares. Todos os direitos reservados.</span>
+      <div class="footer-socials">
+        <a href="https://instagram.com/barbearia_tavares.ofc" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/5518996325235" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+<a class="wa-float" href="https://wa.me/5518996325235?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Tavares." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBooking()"><i class="fa-solid fa-xmark"></i></button>
+
+    <!-- STEP 0: escolher barbeiro -->
+    <div class="step active" id="step0">
+      <div class="modal-header">
+        <div class="eyebrow">Agendamento</div>
+        <h3>Escolha o Barbeiro</h3>
+        <p>Selecione o profissional de sua preferência.</p>
+      </div>
+      <div id="barberChoiceList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+
+    <!-- STEP 1: data e horário -->
+    <div class="step" id="step1">
+      <div class="modal-header">
+        <div class="eyebrow" id="step1Eyebrow">Agendamento</div>
+        <h3 id="step1Title">Escolha Data e Horário</h3>
+        <p>Horários disponíveis das 08:00 às 22:00, a cada 30 minutos.</p>
+      </div>
+      <div class="field">
+        <label>Data</label>
+        <input type="date" id="dateInput">
+      </div>
+      <div class="slots-wrap">
+        <div class="slots-legend">
+          <span><i class="dot free"></i>Disponível</span>
+          <span><i class="dot busy"></i>Indisponível</span>
+        </div>
+        <div class="warn-msg" id="slotWarn">Este horário já foi reservado. Escolha outro horário.</div>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-outline" onclick="goStep(0)"><i class="fa-solid fa-arrow-left"></i>Voltar</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: dados do cliente -->
+    <div class="step" id="step2">
+      <div class="modal-header">
+        <div class="eyebrow">Quase lá</div>
+        <h3>Seus Dados</h3>
+        <p>Preencha as informações para confirmar o agendamento.</p>
+      </div>
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="field">
+        <label>Nome completo</label>
+        <input type="text" id="clientName" placeholder="Digite seu nome">
+      </div>
+      <div class="field">
+        <label>Telefone</label>
+        <input type="tel" id="clientPhone" placeholder="(18) 90000-0000">
+      </div>
+      <div class="field">
+        <label>Serviço desejado</label>
+        <select id="clientService">
+          <option value="Corte">Corte</option>
+          <option value="Barba">Barba</option>
+          <option value="Bigode">Bigode</option>
+          <option value="Corte + Barba">Corte + Barba</option>
+        </select>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-outline" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i>Voltar</button>
+        <button class="btn btn-primary btn-block" onclick="confirmBooking()">Confirmar Agendamento</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: sucesso -->
+    <div class="step" id="step3">
+      <div class="success-box">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h3 style="margin-bottom:10px;">Agendamento confirmado!</h3>
+        <p style="color:var(--muted);margin-bottom:26px;">Abrimos o WhatsApp com os detalhes preenchidos. É só enviar a mensagem para garantir seu horário.</p>
+        <button class="btn btn-primary btn-block" onclick="closeBooking()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+  <div class="lightbox-inner" id="lightboxInner"></div>
+</div>
+
+<script>
+/* =========================================================
+   DADOS
+   ========================================================= */
+const barbers = [
+  {id:'alexandre',   name:'Alexandre',    role:'Especialista em cortes clássicos e degradê.', years:'8 anos de experiência', rating:'4.9'},
+  {id:'ze',          name:'Zé Guilherme', role:'Especialista em barba e acabamento.',          years:'6 anos de experiência', rating:'5.0'},
+  {id:'matheus',     name:'Matheus',      role:'Especialista em cortes modernos.',              years:'5 anos de experiência', rating:'4.9'}
+];
+
+const reviews = [
+  {name:'Carlos', text:'Excelente atendimento e corte impecável.'},
+  {name:'Lucas', text:'Ambiente muito bonito e barbeiros extremamente profissionais.'},
+  {name:'João', text:'Voltarei com certeza.'},
+  {name:'Rafael', text:'Pontualidade e capricho em cada detalhe. Recomendo muito.'},
+  {name:'Bruno', text:'Melhor barbearia da região, sem dúvidas.'}
+];
+
+const perks = [
+  'Ambiente climatizado','Atendimento personalizado','Profissionais qualificados',
+  'Equipamentos modernos','Produtos premium','Agendamento online','Atendimento de segunda a domingo'
+];
+const perkIcons = ['fa-solid fa-snowflake','fa-solid fa-user-check','fa-solid fa-award',
+  'fa-solid fa-gear','fa-solid fa-spray-can-sparkles','fa-solid fa-calendar-check','fa-solid fa-door-open'];
+
+/* Simulação de banco de horários (em memória — em produção, use Firebase/Supabase
+   para persistir e sincronizar em tempo real entre todos os clientes). */
+const bookedSlots = {
+  alexandre: {}, ze: {}, matheus: {}
+};
+
+/* =========================================================
+   RENDER: BARBEIROS
+   ========================================================= */
+const barbersGrid = document.getElementById('barbersGrid');
+barbers.forEach(b=>{
+  const stars = '★★★★★';
+  const el = document.createElement('div');
+  el.className = 'barber-card reveal';
+  el.innerHTML = `
+    <div class="barber-avatar"><div><i class="fa-solid fa-user"></i></div></div>
+    <h3>${b.name}</h3>
+    <p class="barber-role">${b.role}</p>
+    <div class="barber-meta">
+      <span><i class="fa-solid fa-briefcase"></i>${b.years}</span>
+      <span class="stars">${stars} ${b.rating}</span>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="openBooking('${b.id}')">Agendar Horário</button>
+  `;
+  barbersGrid.appendChild(el);
+});
+
+/* barber choice list inside modal */
+const barberChoiceList = document.getElementById('barberChoiceList');
+barbers.forEach(b=>{
+  const el = document.createElement('button');
+  el.className = 'btn btn-outline btn-block';
+  el.style.justifyContent = 'space-between';
+  el.innerHTML = `<span><i class="fa-solid fa-user" style="margin-right:10px;"></i>${b.name}</span><i class="fa-solid fa-arrow-right"></i>`;
+  el.onclick = ()=>selectBarber(b.id);
+  barberChoiceList.appendChild(el);
+});
+
+/* =========================================================
+   RENDER: AVALIAÇÕES (carrossel automático)
+   ========================================================= */
+const reviewTrack = document.getElementById('reviewTrack');
+const reviewDots = document.getElementById('reviewDots');
+reviews.forEach((r,i)=>{
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML = `
+    <div class="stars">★★★★★</div>
+    <p>"${r.text}"</p>
+    <div class="review-name">
+      <div class="review-avatar">${r.name.charAt(0)}</div>
+      <div><b>${r.name}</b><small>Cliente Barbearia Tavares</small></div>
+    </div>`;
+  reviewTrack.appendChild(card);
+
+  const dot = document.createElement('button');
+  if(i===0) dot.classList.add('active');
+  dot.onclick = ()=>goToReview(i);
+  reviewDots.appendChild(dot);
+});
+
+let reviewIndex = 0;
+function reviewsPerView(){ return window.innerWidth < 720 ? 1 : 3; }
+function goToReview(i){
+  const max = reviews.length - reviewsPerView();
+  reviewIndex = Math.max(0, Math.min(i, max));
+  const cardWidth = 320 + 24;
+  reviewTrack.style.transform = `translateX(-${reviewIndex * cardWidth}px)`;
+  [...reviewDots.children].forEach((d,idx)=>d.classList.toggle('active', idx===reviewIndex));
+}
+setInterval(()=>{
+  const max = reviews.length - reviewsPerView();
+  let next = reviewIndex + 1;
+  if(next > max) next = 0;
+  goToReview(next);
+}, 4500);
+
+/* =========================================================
+   RENDER: GALERIA
+   ========================================================= */
+const galleryIcons = ['fa-solid fa-scissors','fa-solid fa-chair','fa-solid fa-door-open','fa-solid fa-spray-can-sparkles','fa-solid fa-brush','fa-solid fa-lightbulb'];
+const galleryGrid = document.getElementById('galleryGrid');
+galleryIcons.forEach((icon,i)=>{
+  const el = document.createElement('div');
+  el.className = 'g-item';
+  el.innerHTML = `<i class="${icon}"></i><div class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>`;
+  el.onclick = ()=>openLightbox(icon);
+  galleryGrid.appendChild(el);
+});
+function openLightbox(icon){
+  document.getElementById('lightboxInner').innerHTML = `<i class="${icon}"></i><span style="font-family:'Montserrat',sans-serif;color:var(--muted);font-size:.85rem;">Barbearia Tavares</span>`;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+
+/* =========================================================
+   RENDER: DIFERENCIAIS
+   ========================================================= */
+const perksGrid = document.getElementById('perksGrid');
+perks.forEach((p,i)=>{
+  const el = document.createElement('div');
+  el.className = 'perk';
+  el.innerHTML = `<i class="${perkIcons[i]}"></i><span>${p}</span>`;
+  perksGrid.appendChild(el);
+});
+
+/* =========================================================
+   HEADER SCROLL + MOBILE MENU
+   ========================================================= */
+const headerEl = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{
+  headerEl.classList.toggle('scrolled', window.scrollY > 40);
+});
+function toggleMobile(open){
+  document.getElementById('mobilePanel').classList.toggle('open', open);
+}
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* =========================================================
+   BOOKING MODAL LOGIC
+   ========================================================= */
+let currentBarber = null;
+let currentDate = null;
+let currentTime = null;
+
+const overlay = document.getElementById('modalOverlay');
+const dateInput = document.getElementById('dateInput');
+
+function todayISO(){
+  const d = new Date();
+  d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  return d.toISOString().slice(0,10);
+}
+dateInput.min = todayISO();
+
+function openBooking(barberId){
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  if(barberId){
+    selectBarber(barberId);
+  } else {
+    goStep(0);
+  }
+}
+function closeBooking(){
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+  setTimeout(()=>{
+    goStep(0);
+    currentBarber=null; currentDate=null; currentTime=null;
+    document.getElementById('clientName').value='';
+    document.getElementById('clientPhone').value='';
+    dateInput.value='';
+    document.getElementById('slotsGrid').innerHTML='';
+    document.getElementById('slotWarn').classList.remove('show');
+  }, 350);
+}
+overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeBooking(); });
+
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+}
+
+function selectBarber(id){
+  currentBarber = barbers.find(b=>b.id===id);
+  document.getElementById('step1Eyebrow').textContent = 'Agendamento com ' + currentBarber.name;
+  document.getElementById('step1Title').textContent = 'Escolha Data e Horário';
+  if(!dateInput.value) dateInput.value = todayISO();
+  renderSlots();
+  goStep(1);
+}
+
+dateInput.addEventListener('change', renderSlots);
+
+function generateTimes(){
+  const times = [];
+  for(let h=8; h<=22; h++){
+    times.push(String(h).padStart(2,'0')+':00');
+    if(h!==22) times.push(String(h).padStart(2,'0')+':30');
+  }
+  return times;
+}
+
+function renderSlots(){
+  const grid = document.getElementById('slotsGrid');
+  grid.innerHTML = '';
+  currentDate = dateInput.value;
+  currentTime = null;
+  document.getElementById('slotWarn').classList.remove('show');
+  if(!currentDate || !currentBarber) return;
+
+  if(!bookedSlots[currentBarber.id][currentDate]){
+    // seed alguns horários já ocupados para simular uso real
+    const seedPool = ['09:00','09:30','11:00','14:30','16:00','18:30'];
+    const seedCount = 2 + Math.floor(Math.random()*3);
+    const shuffled = [...seedPool].sort(()=>Math.random()-0.5);
+    bookedSlots[currentBarber.id][currentDate] = shuffled.slice(0, seedCount);
+  }
+  const busy = bookedSlots[currentBarber.id][currentDate];
+
+  generateTimes().forEach(t=>{
+    const btn = document.createElement('button');
+    const isBusy = busy.includes(t);
+    btn.className = 'slot-btn ' + (isBusy ? 'busy' : 'free');
+    btn.textContent = t;
+    btn.disabled = isBusy;
+    btn.title = isBusy ? 'Indisponível' : 'Disponível';
+    if(!isBusy){
+      btn.onclick = ()=>{
+        document.querySelectorAll('.slot-btn.selected').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        currentTime = t;
+        document.getElementById('slotWarn').classList.remove('show');
+        setTimeout(goToClientForm, 250);
+      };
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function goToClientForm(){
+  if(!currentTime){ return; }
+  // checagem final de conflito (simula corrida entre clientes)
+  const busy = bookedSlots[currentBarber.id][currentDate];
+  if(busy.includes(currentTime)){
+    document.getElementById('slotWarn').classList.add('show');
+    renderSlots();
+    return;
+  }
+  const dataFormatada = formatDateBR(currentDate);
+  document.getElementById('summaryBox').innerHTML =
+    `<b>${currentBarber.name}</b> · ${dataFormatada} às <b>${currentTime}</b>`;
+  goStep(2);
+}
+
+function formatDateBR(iso){
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function confirmBooking(){
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const service = document.getElementById('clientService').value;
+
+  if(!name || !phone){
+    alert('Por favor, preencha nome e telefone para confirmar.');
+    return;
+  }
+
+  // bloqueia o horário imediatamente
+  bookedSlots[currentBarber.id][currentDate].push(currentTime);
+
+  const dataFormatada = formatDateBR(currentDate);
+  const msg = `Olá! Gostaria de confirmar meu agendamento na Barbearia Tavares.%0A%0A`+
+    `Nome: ${encodeURIComponent(name)}%0A`+
+    `Barbeiro: ${encodeURIComponent(currentBarber.name)}%0A`+
+    `Serviço: ${encodeURIComponent(service)}%0A`+
+    `Data: ${dataFormatada}%0A`+
+    `Horário: ${currentTime}%0A%0A`+
+    `Obrigado!`;
+
+  window.open(`https://wa.me/5518996325235?text=${msg}`, '_blank');
+  goStep(3);
+}
+
+/* nota: para persistência real entre sessões e dispositivos (bloqueio de
+   horário em tempo real para todos os clientes), conectar este bookedSlots
+   a um banco Firebase Firestore ou Supabase com listeners em tempo real. */
+</script>
+</body>
+</html>
